@@ -6,6 +6,11 @@
 
 SOPilot is a retrieval-augmented assistant for security operations. It turns a raw security alert into a verified containment checklist whose steps cite exact passages from approved playbooks, then produces an incident ticket for analyst review and approval. When the available evidence does not support an approved procedure, it returns an explicit fallback and escalation guidance.
 
+- Input: one raw security alert (JSON). Output: a verified containment checklist and an analyst-approved incident ticket.
+- Every step cites an exact playbook step; unsupported steps are removed by a verifier pass.
+- No matching procedure means an explicit escalation, never an invented step.
+- A human approves the ticket; every stage is logged in an audit trail.
+
 **Demo video:** [link](https://drive.google.com/file/d/1GCINA5mhnCNQp0dYepw1n0Pp__-JNTDE/view?usp=sharing)
 
 ## Table of contents
@@ -338,7 +343,7 @@ npm run dev -- --host localhost --port 5173 --strictPort
 
 Open `http://localhost:5173`. The header should say **Live** and show the index chunk count. The development CORS origin is `http://localhost:5173`.
 
-This workspace also provides a local Node/npm tool directory. If npm is not on PATH here, run `export PATH="$PWD/.tools/bin:$PATH"` from `frontend/` on Linux before the npm commands.
+
 
 ### Mock mode versus live mode
 
@@ -397,6 +402,20 @@ Backend defaults below come from [.env.example](.env.example). Process environme
 | `DATA_DIR` | Runtime-storage override | Repository `data/` when unset |
 | `VITE_API_BASE_URL` | Public frontend API base | Set explicitly to your backend API base |
 | `VITE_USE_MOCK` | Frontend mock-client selection | Set explicitly: `false` live, `true` fixtures |
+
+</details>
+
+<details>
+<summary>Troubleshooting</summary>
+
+| Symptom | Fix |
+|---|---|
+| Connection or timeout to the gateway | Check the network or VPN and LLM_BASE_URL. |
+| SSL certificate error | Set TLS_VERIFY=false for this gateway only, or use your CA bundle. |
+| 401 or 403 | Re-enter the key in .env and restart the backend. |
+| index_chunks is 0 | Run the ingest command, then restart the backend. |
+| CORS error in the browser | Run the frontend on http://localhost:5173. |
+| Port 8000 or 5173 busy | Stop the other process or change the port in both places. |
 
 </details>
 
@@ -720,7 +739,7 @@ Schema, field, enum or endpoint changes require a contract version bump and coor
 | Live model outputs and latency vary | Measure repeated runs and report distributions on a larger corpus. |
 | Root alert JSON is persisted in SQLite | Establish retention, access and redaction policies before using real incident data. |
 | Example configuration disables TLS verification | Enable certificate verification with an appropriate trust configuration. |
-| Supplied copy has no usable Git index/history | Verify tracked files and publication contents in the actual checkout. |
+
 
 These are proposed directions, not implemented features. SOPilot does not claim production readiness or measured reductions in incident-response time.
 
@@ -735,8 +754,7 @@ Prepared for the **OpenAI x TCS Global Hackathon 2026**, held **17–23 November
 - Use synthetic data only. The runtime store retains alert JSON, and the application is not configured as a production incident-data platform.
 - Keep gateway credentials in the local root `.env`; never put them in frontend variables, examples, screenshots or committed files. The frontend needs only public configuration.
 - `TLS_VERIFY=false` disables gateway certificate verification. It is an example-environment setting, not a production security baseline; use verification with a suitable certificate trust configuration.
-- The freeze verified ignore rules for environment files, local dependencies and the vector index. An ignore rule does not remove a file already tracked by Git; the supplied snapshot has no usable index/history to audit.
-- Review the actual publication contents. Local full-folder archives, caches, dependency directories and runtime data are not source-release artifacts and may contain sensitive material.
+- Ignore rules keep .env, local dependencies, the vector index and runtime data (data/app.db, data/chroma, logs/) out of version control. Check git status before publishing.
 
 ## Team, license and acknowledgements
 
@@ -745,7 +763,7 @@ Prepared for the **OpenAI x TCS Global Hackathon 2026**, held **17–23 November
 | Contributor | Role |
 |---|---|
 | Hardik Parmar | Backend & integration |
-| Vatsal Madaliya | Fronend |
+| Vatsal Madaliya | Frontend |
 
 ### License
 
