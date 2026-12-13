@@ -745,7 +745,21 @@ These are proposed directions, not implemented features. SOPilot does not claim 
 
 ## Hackathon context
 
-Prepared for the **OpenAI x TCS Global Hackathon 2026**, held **17–23 November 2026**, virtually, in the **Codex Challenge** track. Theme: **From Challenge to Solution with OpenAI**. Problem **4A**: **SOC Incident Runbook and Threat Intel Assistant**.
+SOPilot was prepared for the **OpenAI x TCS Global Hackathon 2026**, a virtual event held in **November 2026**, in the **Codex Challenge** track. Theme: **From Challenge to Solution with OpenAI**. Problem **4A**: **SOC Incident Runbook and Threat Intel Assistant**.
+
+### Time and environment constraints
+
+Across the whole event period, the hackathon environment was provided for **only about 6 hours in total**. The project was planned around that limit:
+
+| Constraint | How the project responded |
+|---|---|
+| Very limited environment time | A spec-first workflow: the contract in [docs/spec.md](docs/spec.md) and the rules in [AGENTS.md](AGENTS.md) were written first, so each build session started with clear, testable tasks. |
+| Backend and frontend built in separate environments | A versioned contract ([changelog](docs/CHANGELOG-contract.md)), shared TypeScript types, and archived real responses in [golden/](golden/) let the UI be built and verified without the live backend. |
+| Time too short for manual iteration | Tests as acceptance criteria for every module, and a one-command demo start and reset (`scripts/`). |
+| Little time to curate data | A small, fully synthetic corpus: 5 playbooks, 15 CVEs and 6 sample alerts, with a 12-case evaluation set. |
+| Limited budget for model calls | A deterministic pipeline with a mock mode and a classification cache, so development and UI work did not need a live model on every run. |
+
+Everything listed in this README was built, tested and recorded within that window. Items that did not fit are listed under [Limitations and future work](#limitations-and-future-work).
 
 
 
