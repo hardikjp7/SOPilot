@@ -468,9 +468,9 @@ Everything listed in this README was built, tested and recorded within that wind
 
 | Contributor | Role |
 |---|---|
-| Hardik Parmar | Backend and integration |
-| Vatsal Madaliya | Frontend |
+| [Hardik Parmar](https://www.linkedin.com/in/hardikjp7/) | Backend and integration |
+| [Vatsal Madaliya](https://www.linkedin.com/in/vatsal-m-35351b200/) | Frontend |
 
-**Intended license:** Apache License 2.0.
+**License:** [Apache License 2.0](LICENSE)
 
-**Acknowledgements:** OpenAI and TCS for the hackathon context.
+**Acknowledgements:** [OpenAI](https://openai.com/) and [TCS](https://www.tcs.com/) for the hackathon context.
